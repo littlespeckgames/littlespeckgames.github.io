@@ -1,0 +1,75 @@
+/* Little Speck Studio - one small stylesheet, no frameworks, no tracking. */
+:root {
+  --bg: #17120e;          /* warm night desk, from the YouTube banner */
+  --panel: #221a14;
+  --text: #f3ece3;
+  --muted: #b9ab9a;
+  --amber: #f0a24a;       /* lamp glow */
+  --sea: #1b8fa6;         /* sea accent */
+  --sun: #ffd23f;         /* sun accent */
+  --line: #3a2e24;
+  --radius: 14px;
+  --max: 1040px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--amber); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* Header and footer */
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+.brand img { width: 40px; height: 40px; border-radius: 50%; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+footer.site { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0; color: var(--muted); font-size: .9rem; }
+footer.site .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer.site a { color: var(--muted); margin-right: 14px; }
+
+/* Sections */
+.hero { padding: 72px 0 40px; text-align: center; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 8px; line-height: 1.1; }
+.hero p.tagline { color: var(--amber); font-size: 1.25rem; margin: 0 0 6px; }
+.pill { display: inline-block; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 2px 14px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+section { padding: 32px 0; }
+h2 { font-size: 1.6rem; margin: 0 0 14px; }
+h3 { margin: 0 0 6px; }
+.muted { color: var(--muted); }
+
+/* Game card on the home page */
+.game-card { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.game-card .body { padding: 24px; }
+@media (max-width: 760px) { .game-card { grid-template-columns: 1fr; } nav a { margin-left: 0; margin-right: 14px; } }
+
+/* Buttons */
+.btn { display: inline-block; padding: 10px 20px; border-radius: 10px; background: var(--amber); color: #1b130c; font-weight: 700; text-decoration: none; margin: 6px 8px 0 0; }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn.disabled { opacity: .55; pointer-events: none; }
+
+/* Game page */
+.game-hero { background: var(--sea); padding: 0; }
+.game-hero img { margin: 0 auto; max-height: 500px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.feature { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.shot-placeholder { aspect-ratio: 9 / 16; border: 2px dashed var(--line); border-radius: var(--radius); display: grid; place-items: center; color: var(--muted); font-size: .85rem; text-align: center; padding: 8px; }
+
+/* Tables and asset grids */
+.factsheet { width: 100%; border-collapse: collapse; }
+.factsheet th, .factsheet td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.factsheet th { color: var(--muted); font-weight: 600; width: 34%; }
+.press-grid { display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
+@media (max-width: 760px) { .press-grid { grid-template-columns: 1fr; } }
+.assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.asset { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.asset img { border-radius: 8px; margin-bottom: 8px; }
+.todo { background: #3a2a12; border: 1px solid var(--amber); border-radius: 8px; padding: 2px 8px; font-size: .8rem; color: var(--sun); }
